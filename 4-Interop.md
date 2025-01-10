@@ -23,7 +23,7 @@ If you want to have more control, you can set the [`slf4j.provider` Java system 
 
 If you want to debug which provider is being used, you can enable SLF4J internal debug messages via the [`slf4j.internal.verbosity` Java system property](https://www.slf4j.org/faq.html#internalMessages): `-Dslf4j.internal.verbosity=DEBUG`
 
-If you do not see log messages from code that should use SLF4J (e.g. the [OpenTelemetry Java agent configured with the `otel.javaagent.logging` Java system property](https://opentelemetry.io/docs/zero-code/java/agent/configuration/#java-agent-logging-output)), or the log messages are not processed by Timbre (e.g. the output format differs), then you might need to call `(org.slf4j.LoggerFactory/getLogger (str *ns*))` right after application start (i.e. at the beginning of your `-main` Clojure function).
+If you do not see log messages from code that should use SLF4J (e.g. the [OpenTelemetry Java agent configured with the `otel.javaagent.logging` Java system property](https://opentelemetry.io/docs/zero-code/java/agent/configuration/#java-agent-logging-output)), or the log messages are not processed by Timbre (e.g. the output format differs), then you might need to call `(org.slf4j.LoggerFactory/getLogger (str *ns*))` right after application start (i.e. at the beginning of your `-main` Clojure function) to initialize SLF4J.
 
 > Timbre needs SLF4J API **version 2 or newer**. If you're seeing `Failed to load class "org.slf4j.impl.StaticLoggerBinder"` it could be that your project is importing the older v1 API, check with `lein deps :tree` or equivalent.
 
