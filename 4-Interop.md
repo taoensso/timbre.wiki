@@ -19,7 +19,9 @@ To do this:
 
 When `com.taoensso/timbre-slf4j` (2) is on your classpath AND no other SLF4J backends are, SLF4J will automatically direct all its logging calls to Timbre.
 
-If you want to have more control, you can set the `slf4j.provider` Java system property to the Timbre SLF4J service provider: `-Dslf4j.provider=com.taoensso.timbre.slf4j.TimbreServiceProvider`.
+If you want to have more control, you can set the `slf4j.provider` Java system property to the Timbre SLF4J service provider: `-Dslf4j.provider=com.taoensso.timbre.slf4j.TimbreServiceProvider`, cf. https://www.slf4j.org/faq.html#explicitProvider
+
+If you want to debug which provider is being used, you can enable SLF4J internal debug messages via the `slf4j.internal.verbosity` Java system property: `-Dslf4j.internal.verbosity=DEBUG`, cf. https://www.slf4j.org/faq.html#internalMessages
 
 > Timbre needs SLF4J API **version 2 or newer**. If you're seeing `Failed to load class "org.slf4j.impl.StaticLoggerBinder"` it could be that your project is importing the older v1 API, check with `lein deps :tree` or equivalent.
 
